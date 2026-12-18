@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilik Sewa Miri Sarawak</title>
 <meta name="claude:search" content="A rental listing page for rooms in a terrace house in Morsjaya, Miri, Sarawak. Visitors browse room cards with photos, sizes, rent and move-in costs, filter by own toilet or air-cond, and tap a WhatsApp button to book a viewing. Warm wood-and-terracotta look, switchable between Malay, English and Chinese. Similar to a property classified ad or room-for-rent flyer.">
+<meta name="description" content="Bilik sewa di Morsjaya, Miri dari RM350 sebulan. Meter elektrik sendiri, WiFi termasuk, 3 minit jalan kaki ke Servay & klinik.">
+<meta property="og:title" content="Bilik Sewa Miri Sarawak – Morsjaya, dari RM350">
+<meta property="og:description" content="Meter elektrik sendiri • WiFi termasuk • 3 minit jalan kaki ke Servay & klinik. WhatsApp 016 323 4624">
+<meta property="og:image" content="https://danielyii-create.github.io/bilik-sewa/img/ext.jpg">
+<meta property="og:url" content="https://danielyii-create.github.io/bilik-sewa/">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -42,6 +48,7 @@ a{color:inherit}
 <header class="top">
  <div class="w bar">
   <span class="brand">Bilik Sewa Miri Sarawak</span>
+  <a href="#kongsi" style="margin-left:auto;font-size:14px;color:#fff"><span lang="ms">Kongsi</span><span lang="en">Share</span><span lang="zh">分享</span></a>
   <div class="lg" role="group" aria-label="Language">
    <button id="l-ms" data-set="ms" aria-pressed="true">BM</button><button id="l-en" data-set="en" aria-pressed="false">EN</button><button id="l-zh" data-set="zh" aria-pressed="false">中文</button>
   </div>
@@ -149,6 +156,30 @@ td:first-child{font-weight:700;width:34%}
 </section>
 
 <style>
+.share{padding-block:44px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.share img{width:200px;height:200px;border-radius:14px;background:#fff;padding:8px;display:block}
+.share p{color:var(--mute);margin:0 0 16px}
+.sb{display:flex;flex-wrap:wrap;gap:10px}
+.sb a,.sb button{font:inherit;font-weight:700;font-size:15px;display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;cursor:pointer}
+.sb .g{background:var(--wa);border-color:var(--wa);color:#fff}.sb .f{background:#1877f2;border-color:#1877f2;color:#fff}
+.url{font-size:14px;color:var(--mute);margin-top:12px;overflow-wrap:anywhere}
+@media(max-width:600px){.share{grid-template-columns:1fr;justify-items:center;text-align:center}.sb{justify-content:center}}
+</style>
+<section class="w share" id="kongsi">
+ <img src="img/qr.png" alt="QR code">
+ <div>
+  <h2><span lang="ms">Kongsi dengan kawan</span><span lang="en">Share with a friend</span><span lang="zh">分享给朋友</span></h2>
+  <p><span lang="ms">Kenal sesiapa yang cari bilik di Miri? Hantar halaman ini, atau imbas kod QR.</span><span lang="en">Know someone looking for a room in Miri? Send them this page, or scan the QR code.</span><span lang="zh">有朋友在美里找房吗？把这一页发给他，或扫这个 QR code。</span></p>
+  <div class="sb">
+   <a class="g" id="s-wa" target="_blank" rel="noopener" href="https://wa.me/?text=Bilik%20sewa%20di%20Morsjaya%2C%20Miri%20dari%20RM350%3A%20https%3A%2F%2Fdanielyii-create.github.io%2Fbilik-sewa%2F"><span lang="ms">Kongsi ke WhatsApp</span><span lang="en">Share on WhatsApp</span><span lang="zh">分享到 WhatsApp</span></a>
+   <a class="f" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdanielyii-create.github.io%2Fbilik-sewa%2F"><span lang="ms">Kongsi ke Facebook</span><span lang="en">Share on Facebook</span><span lang="zh">分享到 Facebook</span></a>
+   <button id="copy" type="button"><span lang="ms">Salin pautan</span><span lang="en">Copy link</span><span lang="zh">复制链接</span></button>
+  </div>
+  <div class="url" id="u">danielyii-create.github.io/bilik-sewa</div>
+ </div>
+</section>
+
+<style>
 .foot{padding-block:44px;text-align:center}
 .foot p{color:var(--mute);margin:12px 0 0}
 </style>
@@ -204,6 +235,8 @@ document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>
 const setL=l=>{document.body.dataset.l=l;document.documentElement.lang=l;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===l));try{localStorage.setItem('bs-lang',l)}catch(e){}};
 document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.set)));
 try{const s=localStorage.getItem('bs-lang');if(s)setL(s)}catch(e){}
+const cp=document.getElementById('copy'),u=document.getElementById('u');
+cp.addEventListener('click',async()=>{const link='https://danielyii-create.github.io/bilik-sewa/';try{await navigator.clipboard.writeText(link);u.textContent='✓ '+{ms:'Pautan disalin',en:'Link copied',zh:'已复制链接'}[document.body.dataset.l]}catch(e){u.textContent=link}setTimeout(()=>u.textContent='danielyii-create.github.io/bilik-sewa',2500)});
 addEventListener('claude:export',e=>e.detail.setRows('#list',rooms.map(r=>({Room:r.n,Rent:RM(r.rent),Size:r.size+' m²',Status:r.taken?'Taken':'Available'}))));
 }
 </script>
