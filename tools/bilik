@@ -1,0 +1,89 @@
+#!/bin/bash
+# bilik - 一句话更新房源网站 Bilik Sewa Miri Sarawak
+# 用法:
+#   bilik list            看全部房间
+#   bilik 6 taken         Room 6 标成已租出
+#   bilik 6 free          Room 6 改回有空房
+#   bilik 3 rent 650      Room 3 租金改 RM650
+set -e
+
+REPO_DIR="$HOME/Projects/bilik-sewa"
+REPO_URL="https://github.com/danielyii-create/bilik-sewa"
+SITE="https://danielyii-create.github.io/bilik-sewa/"
+KEY_NAME="github-bilik-sewa"
+FILE="$REPO_DIR/index.html"
+
+die(){ echo "❌ $*" >&2; exit 1; }
+
+usage(){
+  cat <<'EOF'
+用法:
+  bilik list            看全部房间
+  bilik 6 taken         Room 6 标成已租出
+  bilik 6 free          Room 6 改回有空房
+  bilik 3 rent 650      Room 3 租金改 RM650
+EOF
+  exit 1
+}
+
+[ -d "$REPO_DIR/.git" ] || die "找不到网站档案 $REPO_DIR，请先下载 (git clone $REPO_URL $REPO_DIR)"
+cd "$REPO_DIR"
+
+# 1. 先拿 GitHub 上最新的版本
+git pull -q --ff-only origin main || die "从 GitHub 更新失败，请检查网络"
+
+list_rooms(){
+  echo "房间   租金      状态"
+  echo "-----------------------"
+  perl -ne 'if(/\{n:(\d+),rent:(\d+)/){ my($n,$r)=($1,$2); my $t = /taken:1/ ? "已租出" : "有空房"; printf "Room %-3s RM%-6s %s\n",$n,$r,$t }' "$FILE"
+}
+
+[ $# -ge 1 ] || usage
+if [ "$1" = "list" ]; then list_rooms; exit 0; fi
+
+ROOM="$1"; ACTION="$2"
+[[ "$ROOM" =~ ^[0-9]+$ ]] || usage
+grep -q "{n:$ROOM,rent:" "$FILE" || die "网站上没有 Room $ROOM（可以用 bilik list 查看）"
+
+case "$ACTION" in
+  taken)
+    if grep -q "{n:$ROOM,rent:.*taken:1" "$FILE"; then echo "Room $ROOM 本来就是已租出，不用改。"; exit 0; fi
+    perl -i -pe "s/(\{n:$ROOM,rent:\d+.*?img:\[[^\]]*\]),/\$1,taken:1,/" "$FILE"
+    MSG="Room $ROOM 已租出"
+    ;;
+  free)
+    grep -q "{n:$ROOM,rent:.*taken:1" "$FILE" || { echo "Room $ROOM 本来就是有空房，不用改。"; exit 0; }
+    perl -i -pe "s/,taken:1// if /\{n:$ROOM,rent:/" "$FILE"
+    MSG="Room $ROOM 有空房"
+    ;;
+  rent)
+    PRICE="$3"
+    [[ "$PRICE" =~ ^[0-9]+$ ]] || die "租金要写数字，例如: bilik $ROOM rent 650"
+    [ "$PRICE" -ge 100 ] && [ "$PRICE" -le 5000 ] || die "租金 RM$PRICE 看起来不对（要在 RM100–RM5000 之间）"
+    perl -i -pe "s/\{n:$ROOM,rent:\d+/{n:$ROOM,rent:$PRICE/" "$FILE"
+    MSG="Room $ROOM 租金改为 RM$PRICE"
+    ;;
+  *) usage ;;
+esac
+
+# 更新“最后更新日期”（马来文 / 英文 / 中文）
+D=$(date +%-d); M=$(date +%-m); Y=$(date +%Y)
+MS=(x Jan Feb Mac Apr Mei Jun Jul Ogo Sep Okt Nov Dis)
+EN=(x Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec)
+perl -i -pe "s/Dikemas kini: [^<]*/Dikemas kini: $D ${MS[$M]} $Y/; s/Updated: [^<]*/Updated: $D ${EN[$M]} $Y/; s/更新：[^<]*/更新：$Y 年 $M 月 $D 日/" "$FILE"
+
+if git diff --quiet; then echo "没有需要改的地方。"; exit 0; fi
+
+echo "改了这些:"; git --no-pager diff --stat
+
+# 2. 从钥匙圈拿钥匙，上传
+TOKEN=$(security find-generic-password -s "$KEY_NAME" -w 2>/dev/null) || die "钥匙圈里找不到 $KEY_NAME"
+AUTH=$(printf 'x-access-token:%s' "$TOKEN" | base64)
+git -c user.name="Daniel Yii" -c user.email="danielyii-create@users.noreply.github.com" commit -qam "$MSG"
+if git -c http.extraHeader="Authorization: Basic $AUTH" push -q origin main; then
+  echo "✅ $MSG"
+  echo "   1–2 分钟后网站会更新: $SITE"
+else
+  git reset -q --hard origin/main
+  die "上传失败，已经还原，网站没有被改动。请检查钥匙是否过期。"
+fi
