@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilik Sewa Miri Sarawak</title>
+<meta name="claude:search" content="A rental listing page for rooms in a terrace house in Morsjaya, Miri, Sarawak. Visitors browse room cards with photos, sizes, rent and move-in costs, filter by own toilet or air-cond, and tap a WhatsApp button to book a viewing. Warm wood-and-terracotta look, switchable between Malay, English and Chinese. Similar to a property classified ad or room-for-rent flyer.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#17120f);--ink:light-dark(#22180f,#f3ece4);--mute:light-dark(#6d5f53,#b9ab9d);--wood:light-dark(#5b3a26,#3a2618);--card:light-dark(#fff,#211a15);--line:light-dark(#e7ddd2,#3a2e25);--acc:#d9481f;--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}h2{font-size:clamp(26px,4vw,36px);margin-bottom:18px}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+a{color:inherit}
+.wa{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:999px;min-height:44px}
+.wa svg{width:20px;height:20px;fill:#fff}
+[data-l=ms] :is([lang=en],[lang=zh]),[data-l=en] :is([lang=ms],[lang=zh]),[data-l=zh] :is([lang=ms],[lang=en]){display:none}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-l="ms">
+
+<style>
+.top{background:var(--wood);color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.01em}
+.lg{display:flex;gap:4px}
+.lg button{font:inherit;font-size:14px;background:transparent;color:#fff;border:1px solid #ffffff55;border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.lg button[aria-pressed=true]{background:#fff;color:var(--wood);font-weight:700}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding-block:28px 40px}
+.hero h1{font-size:clamp(36px,6vw,54px);letter-spacing:-.02em}
+.hero .loc{color:#f1d9c6;margin:10px 0 18px;font-size:17px}
+.price{font-size:20px;margin-bottom:22px}.price b{font-size:40px;color:#ffb38f}
+.hero img{width:100%;height:clamp(300px,52vh,520px);object-fit:cover;border-radius:18px;display:block}
+.tel{display:block;margin-top:10px;color:#f1d9c6;font-size:15px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero img{height:300px;order:-1}}
+</style>
+<header class="top">
+ <div class="w bar">
+  <span class="brand">Bilik Sewa Miri Sarawak</span>
+  <div class="lg" role="group" aria-label="Language">
+   <button id="l-ms" data-set="ms" aria-pressed="true">BM</button><button id="l-en" data-set="en" aria-pressed="false">EN</button><button id="l-zh" data-set="zh" aria-pressed="false">中文</button>
+  </div>
+ </div>
+ <div class="w hero">
+  <div>
+   <h1><span lang="ms">Bilik sewa di Morsjaya, Miri</span><span lang="en">Rooms for rent in Morsjaya, Miri</span><span lang="zh">美里 Morsjaya 房间出租</span></h1>
+   <p class="loc"><span lang="ms">Rumah teres yang tenang · Taman Wah Shin 6, Morsjaya</span><span lang="en">Quiet terrace house · Taman Wah Shin 6, Morsjaya</span><span lang="zh">安静的排屋 · Taman Wah Shin 6, Morsjaya</span></p>
+   <p class="price"><span lang="ms">Dari</span><span lang="en">From</span><span lang="zh">月租</span> <b>RM350</b> <span lang="ms">sebulan</span><span lang="en">a month</span><span lang="zh">起</span></p>
+   <a class="wa" href="https://wa.me/60163234624?text=Hi%2C%20saya%20berminat%20dengan%20bilik%20sewa%20di%20Morsjaya." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.7-.1 1.3z"/></svg><span lang="ms">WhatsApp untuk lihat bilik</span><span lang="en">WhatsApp to book a viewing</span><span lang="zh">WhatsApp 预约看房</span></a>
+   <span class="tel">WhatsApp: 016 323 4624</span>
+  </div>
+  <img src="img/ext.jpg" alt="Rumah teres di Taman Wah Shin 6, Morsjaya">
+ </div>
+</header>
+
+<style>
+.why{padding-block:44px}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+.pt{border-top:3px solid var(--acc);padding-top:14px}
+.pt h3{font-size:19px;margin-bottom:6px}.pt p{margin:0;color:var(--mute)}
+</style>
+<section class="w why">
+ <h2><span lang="ms">Kenapa pilih di sini</span><span lang="en">Why stay here</span><span lang="zh">为什么选这里</span></h2>
+ <div class="pts">
+  <div class="pt"><h3><span lang="ms">Meter elektrik sendiri</span><span lang="en">Your own electricity meter</span><span lang="zh">每间房独立电表</span></h3><p><span lang="ms">Setiap bilik ada meter prabayar. Bayar ikut guna sahaja, tak perlu kongsi bil.</span><span lang="en">Every room has a prepaid meter. Pay only for what you use, no splitting bills.</span><span lang="zh">每间房都有预付电表，用多少付多少，不用跟别人分电费。</span></p></div>
+  <div class="pt"><h3><span lang="ms">3 minit jalan kaki</span><span lang="en">3-minute walk</span><span lang="zh">走路 3 分钟</span></h3><p><span lang="ms">Ke Morsjaya: pasar pagi, Servay, klinik, kedai makan, Petronas, Mr DIY.</span><span lang="en">To Morsjaya: morning market, Servay, clinics, food, Petronas, Mr DIY.</span><span lang="zh">到 Morsjaya：早市、Servay 超市、诊所、餐馆、Petronas、Mr DIY。</span></p></div>
+  <div class="pt"><h3><span lang="ms">WiFi termasuk</span><span lang="en">WiFi included</span><span lang="zh">包 WiFi</span></h3><p><span lang="ms">Yuran pengurusan termasuk WiFi, air, elektrik &amp; gas ruang bersama, dan pembersihan.</span><span lang="en">The management fee covers WiFi, shared-area water, electricity, gas and cleaning.</span><span lang="zh">管理费已包 WiFi、公共区域水电煤气和清洁。</span></p></div>
+  <div class="pt"><h3><span lang="ms">10 minit memandu</span><span lang="en">10 minutes' drive</span><span lang="zh">开车约 10 分钟</span></h3><p><span lang="ms">Ke Lapangan Terbang Miri, Pantai Tanjung Lobang dan Taman Bandaraya.</span><span lang="en">To Miri Airport, Tanjung Lobang Beach and Central Park.</span><span lang="zh">到美里机场、Tanjung Lobang 海边、中央公园。</span></p></div>
+ </div>
+</section>
+
+<style>
+.rooms{background:light-dark(#f2ebe3,#1d1713);padding-block:44px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--wood);color:#fff;border-color:var(--wood)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.rc{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;aspect-ratio:4/3;background:#0002}
+.ph img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.hd h3{font-size:24px}.rent{font-weight:800;font-size:22px;color:var(--acc)}.rent small{font-size:14px;color:var(--mute);font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mute)}
+.bd ul{margin:0;padding-left:18px}
+.cost{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid var(--line);padding-top:10px;font-size:14px}
+.cost b{display:block;font-size:16px}
+.cost span{color:var(--mute)}
+.rc .wa{justify-content:center;margin-top:auto}
+.taken{opacity:.7}.badge{background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;border-radius:6px;padding:3px 9px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+</style>
+<section class="rooms">
+ <div class="w">
+  <h2><span lang="ms">Bilik yang ada</span><span lang="en">Available rooms</span><span lang="zh">空房一览</span></h2>
+  <div class="chips" role="group" aria-label="Filter">
+   <button id="f-all" data-f="all" aria-pressed="true"><span lang="ms">Semua</span><span lang="en">All</span><span lang="zh">全部</span></button>
+   <button id="f-wc" data-f="wc" aria-pressed="false"><span lang="ms">Tandas sendiri</span><span lang="en">Own toilet</span><span lang="zh">独立厕所</span></button>
+   <button id="f-ac" data-f="ac" aria-pressed="false"><span lang="ms">Ada aircond</span><span lang="en">Air-cond</span><span lang="zh">有冷气</span></button>
+   <button id="f-cheap" data-f="cheap" aria-pressed="false"><span lang="ms">RM500 ke bawah</span><span lang="en">RM500 or less</span><span lang="zh">RM500 以下</span></button>
+  </div>
+  <div class="grid" id="list"></div>
+  <p class="note"><span lang="ms">Leret gambar ke tepi untuk lihat lagi. Harga &amp; kekosongan sila sahkan melalui WhatsApp.</span><span lang="en">Swipe photos sideways for more. Please confirm price and availability by WhatsApp.</span><span lang="zh">照片可以左右滑。价格和空房以 WhatsApp 确认为准。</span></p>
+ </div>
+</section>
+
+<style>
+.terms{padding-block:44px}
+table{width:100%;border-collapse:collapse}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;width:34%}
+@media(max-width:600px){td:first-child{width:auto}}
+</style>
+<section class="w terms">
+ <h2><span lang="ms">Syarat sewa</span><span lang="en">Rental terms</span><span lang="zh">租房条件</span></h2>
+ <table>
+  <tr><td><span lang="ms">Kontrak</span><span lang="en">Contract</span><span lang="zh">合约</span></td><td><span lang="ms">1 tahun</span><span lang="en">1 year</span><span lang="zh">一年</span></td></tr>
+  <tr><td><span lang="ms">Deposit</span><span lang="en">Deposit</span><span lang="zh">押金</span></td><td><span lang="ms">2 bulan sewa</span><span lang="en">2 months' rent</span><span lang="zh">两个月租金</span></td></tr>
+  <tr><td><span lang="ms">Deposit elektrik</span><span lang="en">Electricity deposit</span><span lang="zh">电费押金</span></td><td><span lang="ms">Separuh bulan sewa</span><span lang="en">Half a month's rent</span><span lang="zh">半个月租金</span></td></tr>
+  <tr><td><span lang="ms">Elektrik</span><span lang="en">Electricity</span><span lang="zh">电费</span></td><td><span lang="ms">Meter prabayar setiap bilik, tambah nilai dan guna</span><span lang="en">Prepaid meter in each room, top up and use</span><span lang="zh">每间房预付电表，充值使用</span></td></tr>
+  <tr><td><span lang="ms">Yuran pengurusan</span><span lang="en">Management fee</span><span lang="zh">管理费</span></td><td><span lang="ms">RM50/bulan (1 orang), RM80/bulan (2 orang). Termasuk WiFi, air, elektrik &amp; gas ruang bersama, dan pembersihan</span><span lang="en">RM50/month (1 person), RM80/month (2 people). Covers WiFi, shared-area water, electricity, gas and cleaning</span><span lang="zh">一人 RM50/月，两人 RM80/月。包 WiFi、公共区域水电煤气和清洁</span></td></tr>
+  <tr><td><span lang="ms">Parkir</span><span lang="en">Parking</span><span lang="zh">停车</span></td><td><span lang="ms">Luar pagar percuma; dalam pagar RM50/bulan, tempat terhad</span><span lang="en">Outside the gate free; inside RM50/month, limited</span><span lang="zh">门外免费；门内 RM50/月，位子有限</span></td></tr>
+  <tr><td><span lang="ms">Kemudahan</span><span lang="en">Facilities</span><span lang="zh">设施</span></td><td><span lang="ms">Dapur terbuka bersama, ruang tamu, mesin basuh, kipas di setiap bilik</span><span lang="en">Shared open kitchen, living area, washing machine, fan in every room</span><span lang="zh">开放式公共厨房、客厅、洗衣机，每间房有风扇</span></td></tr>
+ </table>
+</section>
+
+<style>
+.shared{background:var(--wood);color:#fff;padding-block:44px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.gal figcaption{font-size:14px;margin-top:6px;color:#f1d9c6}
+</style>
+<section class="shared">
+ <div class="w">
+  <h2><span lang="ms">Ruang bersama</span><span lang="en">Shared areas</span><span lang="zh">公共区域</span></h2>
+  <div class="gal">
+   <figure><img src="img/living.jpg" alt="" loading="lazy"><figcaption><span lang="ms">Ruang tamu</span><span lang="en">Living area</span><span lang="zh">客厅</span></figcaption></figure>
+   <figure><img src="img/entry.jpg" alt="" loading="lazy"><figcaption><span lang="ms">Pintu masuk</span><span lang="en">Entrance</span><span lang="zh">入口</span></figcaption></figure>
+   <figure><img src="img/park1.jpg" alt="" loading="lazy"><figcaption><span lang="ms">Parkir percuma di luar</span><span lang="en">Free parking outside</span><span lang="zh">门外免费停车</span></figcaption></figure>
+   <figure><img src="img/wc.jpg" alt="" loading="lazy"><figcaption><span lang="ms">Tandas bersama (Bilik 6 &amp; 7)</span><span lang="en">Shared toilet (Rooms 6 &amp; 7)</span><span lang="zh">共用厕所（6、7 号房）</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+.foot{padding-block:44px;text-align:center}
+.foot p{color:var(--mute);margin:12px 0 0}
+</style>
+<footer class="w foot">
+ <h2><span lang="ms">Nak tengok bilik?</span><span lang="en">Want to see a room?</span><span lang="zh">想来看房？</span></h2>
+ <a class="wa" href="https://wa.me/60163234624?text=Hi%2C%20saya%20nak%20tengok%20bilik%20di%20Morsjaya." target="_blank" rel="noopener"><span lang="ms">WhatsApp 016 323 4624</span><span lang="en">WhatsApp 016 323 4624</span><span lang="zh">WhatsApp 016 323 4624</span></a>
+ <p><a href="https://www.google.com/maps/search/?api=1&query=Taman+Wah+Shin+6+Morsjaya+Miri" target="_blank" rel="noopener">Taman Wah Shin 6, Morsjaya, 98000 Miri, Sarawak</a></p>
+ <p><span lang="ms">Dikemas kini: 18 Dis 2026</span><span lang="en">Updated: 18 Dec 2026</span><span lang="zh">更新：2026 年 12 月 18 日</span></p>
+</footer>
+
+<script>
+{
+const T=(m,e,z)=>`<span lang="ms">${m}</span><span lang="en">${e}</span><span lang="zh">${z}</span>`;
+const UP=T('Tingkat atas · Zon A','Upper floor · Zone A','A 区 · 二楼'),DN=T('Tingkat bawah · Zon B','Ground floor · Zone B','B 区 · 底楼');
+const rooms=[
+ {n:3,rent:700,size:'19.3',z:UP,wc:1,ac:1,img:['r3a','r3b'],
+  t:T('Tandas sendiri dalam bilik','Own toilet inside','房内独立厕所'),
+  f:[T('Bilik paling besar dalam rumah','The largest room in the house','整栋最大的一间'),T('Tingkap unjur, aircond, kipas dinding','Bay window, air-cond, wall fan','凸窗、冷气、壁扇'),T('Katil queen, almari, meja belajar','Queen bed, wardrobe, study desk','双人床、衣橱、书桌')]},
+ {n:4,rent:800,size:'13.6',z:UP,wc:1,ac:1,img:['r4a','r4b'],taken:1,
+  t:T('Tandas besar sendiri + balkoni peribadi','Own large toilet + private balcony','独立大厕所 + 专用凉台'),
+  f:[T('Balkoni 2.1 × 3.7 m, pintu kaca, pemandangan pokok kelapa','2.1 × 3.7 m balcony, sliding glass door, palm-tree view','2.1 × 3.7 米凉台，玻璃拉门，看出去是椰树'),T('Aircond, kipas dinding','Air-cond, wall fan','冷气、壁扇'),T('Rangka katil queen, almari, kabinet','Queen bed frame, wardrobe, cabinet','双人床架、衣橱、柜子')]},
+ {n:5,rent:450,size:'7.7',z:UP,wc:0,ac:1,img:['r5a'],
+  t:T('Tandas kongsi (2 bilik)','Shared toilet (2 rooms)','共用厕所（两间房）'),
+  f:[T('Ada balkoni, dekat ruang dobi','Has a balcony, near the laundry area','有凉台，靠近洗衣区'),T('Aircond, kabinet','Air-cond, cabinet','冷气、柜子')]},
+ {n:6,rent:350,size:'6.7',z:DN,wc:0,ac:0,img:['r6a','wc'],
+  t:T('Tandas kongsi dengan Bilik 7','Toilet shared with Room 7','与 7 号房共用厕所'),
+  f:[T('Bilik paling murah','The cheapest room','全屋最便宜'),T('Katil bujang dengan tilam','Single bed with mattress','单人床，附床垫'),T('Meja &amp; kerusi belajar','Study table &amp; chair','书桌和椅子'),T('Kipas, tiada aircond','Fan, no air-cond','有风扇，没有冷气')]},
+ {n:7,rent:500,size:'13.1',z:DN,wc:0,ac:1,img:['r7a','wc'],
+  t:T('Tandas kongsi dengan Bilik 6','Toilet shared with Room 6','与 6 号房共用厕所'),
+  f:[T('Bilik besar, sesuai 2 orang kongsi','Large room, good for 2 sharing','大房，适合两人合租'),T('Tingkap, aircond, kipas siling','Window, air-cond, ceiling fan','有窗户、冷气、吊扇'),T('Dua katil dua tingkat, meja','Two bunk beds, desk','两张双层床、书桌')]},
+ {n:9,rent:500,size:'9.9',z:DN,wc:1,ac:1,img:['r9a'],
+  t:T('Tandas sendiri, masuk dari bilik','Own toilet, entered from the room','独立厕所，从房内进去'),
+  f:[T('Tiada tingkap','No window','没有窗户'),T('Aircond, kipas dinding','Air-cond, wall fan','冷气、壁扇'),T('Rangka katil bujang, kabinet','Single bed frame, cabinet','单人床架、柜子')]}
+];
+const RM=v=>'RM'+v.toLocaleString('en-MY');
+const card=r=>`<article class="rc${r.taken?' taken':''}" data-wc="${r.wc}" data-ac="${r.ac}" data-rent="${r.rent}">
+ <div class="ph" tabindex="0" aria-label="Room ${r.n}">${r.img.map(i=>`<img src="img/${i}.jpg" alt="" loading="lazy">`).join('')}</div>
+ <div class="bd">
+  <div class="hd"><h3>${T('Bilik','Room','')} ${r.n}${T('','',' 号房')}</h3><div class="rent">${RM(r.rent)}<small>${T('/bulan','/month','/月')}</small></div></div>
+  <div class="tags"><span class="tag">${r.z}</span><span class="tag">${r.size} m²</span>${r.taken?`<span class="badge">${T('Sudah disewa','Taken','已租出')}</span>`:''}</div>
+  <b>${r.t}</b>
+  <ul>${r.f.map(x=>`<li>${x}</li>`).join('')}</ul>
+  ${r.taken?'':`<div class="cost"><div><span>${T('Deposit','Deposit','押金')}</span><b>${RM(r.rent*2)}</b></div><div><span>${T('Deposit elektrik','Elec. deposit','电费押金')}</span><b>${RM(r.rent/2)}</b></div><div><span>${T('Bayar masuk','Move-in','入住付')}</span><b>${RM(r.rent*3.5)}</b></div></div>
+  <a class="wa" target="_blank" rel="noopener" href="https://wa.me/60163234624?text=${encodeURIComponent('Hi, saya berminat dengan Bilik '+r.n+' (RM'+r.rent+') di Morsjaya.')}">${T('WhatsApp tentang bilik ini','WhatsApp about this room','WhatsApp 询问这间房')}</a>`}
+ </div></article>`;
+const list=document.getElementById('list');
+list.innerHTML=rooms.map(card).join('');
+const ok={all:()=>1,wc:e=>e.dataset.wc==1,ac:e=>e.dataset.ac==1,cheap:e=>+e.dataset.rent<=500};
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ list.querySelectorAll('.rc').forEach(e=>e.hidden=!ok[b.dataset.f](e));
+}));
+const setL=l=>{document.body.dataset.l=l;document.documentElement.lang=l;document.querySelectorAll('[data-set]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.set===l));try{localStorage.setItem('bs-lang',l)}catch(e){}};
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>setL(b.dataset.set)));
+try{const s=localStorage.getItem('bs-lang');if(s)setL(s)}catch(e){}
+addEventListener('claude:export',e=>e.detail.setRows('#list',rooms.map(r=>({Room:r.n,Rent:RM(r.rent),Size:r.size+' m²',Status:r.taken?'Taken':'Available'}))));
+}
+</script>
+</body>
+</html>
